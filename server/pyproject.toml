@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bin_computer_server"
+description = "Serves bin timetable images for display by eink screens."
+readme = "../README.md"
+license = {file= "LICENSE"}
+dependencies = [
+    "pycairo",
+    "aiohttp",
+    "beautifulsoup4",
+    "dacite",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = [
+    "mypy",
+    "pytest",
+]
+
+[project.urls]
+source = "https://github.com/mossblaser/bin_computer_2"
+
+[project.scripts]
+bin-computer-server = "bin_computer_server.server:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = {attr = "bin_computer_server.__version__"}

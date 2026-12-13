@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Display setup</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head>
+  <body>
+    <h1>Display setup</h1>
+    <!--
+        XXX: method=get used to avoid having to deal with incoming HTTP bodies
+        in the server even though this is very definitely a case POST should be
+        used (passwords in the URL anyone?!). But I don't care!
+    -->
+    <form method="get" id="config-form">
+        <div class="field">
+            <label for="ssid">WiFi Network Name</label>
+            <input type="text" id="ssid" name="ssid" required />
+        </div>
+        <div>
+            <label for="password">WiFi Password</label>
+            <input type="text" id="password" name="password" required />
+        </div>
+        <div>
+            <label for="url">Image URL</label>
+            <input type="url" id="url" name="url" required />
+        </div>
+        <input type="hidden" name="submit" value="yes" />
+        <input type="submit" value="Save" />
+    </form>
+    <script>
+        const params = new URLSearchParams(window.location.search)
+        document.getElementById("ssid").value = params.get("ssid");
+        document.getElementById("password").value = params.get("password");
+        document.getElementById("url").value = params.get("url");
+
+        if (params.get("changed")) {
+            document.getElementById("config-form").append(
+                "Configuration saved. Press button on display to restart."
+            );
+        }
+    </script>
+  </body>
+</html>
